@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wildlife Heritage of Uttar Pradesh</title>
+  <style>
+    :root {
+      --primary-grad: linear-gradient(135deg, #ff4e50, #f9d423);
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --accent-magenta: #e91e63;
+      --accent-orange: #ff6f00;
+      --accent-purple: #6a1b9a;
+      --text-dark: #1f1f38;
+      --text-muted: #4a4a68;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #18002e 0%, #3a005c 50%, #4a1236 100%);
+      color: var(--text-dark);
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    /* Transparent Uttar Pradesh Map Background Overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 90vw;
+      height: 80vh;
+      opacity: 0.12;
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600"><path fill="%23FFFFFF" d="M 120,240 C 150,200 230,160 310,140 C 370,125 450,110 520,130 C 590,150 670,190 730,220 C 760,250 780,300 740,350 C 700,400 620,440 540,460 C 470,480 380,470 300,450 C 230,430 170,400 130,360 C 90,320 80,270 120,240 Z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: center;
+      background-size: contain;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Top Control Hub / Header */
+    .top-interface {
+      position: relative;
+      z-index: 1;
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(15px);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 25px 20px;
+      margin-bottom: 35px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    }
+
+    header {
+      text-align: center;
+      color: #ffffff;
+      margin-bottom: 25px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: 2.5rem;
+      background: var(--primary-grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      letter-spacing: 1px;
+    }
+
+    header p {
+      margin: 0;
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 600;
+    }
+
+    /* Menu Panels */
+    .menu-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .menu-label {
+      color: #f9d423;
+      font-weight: 700;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-right: 5px;
+    }
+
+    .menu-btn {
+      background: rgba(255, 255, 255, 0.15);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 18px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #ffffff;
+    }
+
+    .menu-btn:hover, .menu-btn.active {
+      background: var(--primary-grad);
+      border-color: transparent;
+      color: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(255, 78, 80, 0.4);
+    }
+
+    /* Species Cards Layout */
+    .species-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+
+    .species-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    .species-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px rgba(255, 111, 0, 0.4);
+    }
+
+    .species-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 22px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .tag {
+      align-self: flex-start;
+      background: linear-gradient(135deg, var(--accent-magenta), var(--accent-orange));
+      color: white;
+      padding: 4px 12px;
+      border-radius: 15px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    h2 {
+      margin: 0 0 10px 0;
+      color: var(--accent-purple);
+      font-size: 1.4rem;
+    }
+
+    .location {
+      font-weight: 700;
+      color: var(--accent-orange);
+      margin-bottom: 12px;
+      font-size: 0.92rem;
+    }
+
+    p {
+      line-height: 1.6;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Interface Block -->
+  <div class="top-interface">
+    <header>
+      <h1>Wildlife Heritage of Uttar Pradesh</h1>
+      <p>Theme: Geography & Environment | Unique Regional Wildlife Explorer</p>
+    </header>
+
+    <div class="menu-panel">
+      <!-- Species Category Menu -->
+      <div class="menu-row">
+        <span class="menu-label">Species Type:</span>
+        <button class="menu-btn cat-btn active" onclick="setCategoryFilter('all', this)">All Types</button>
+        <button class="menu-btn cat-btn" onclick="setCategoryFilter('mammal', this)">Mammals</button>
+        <button class="menu-btn cat-btn" onclick="setCategoryFilter('reptile', this)">Reptiles</button>
+        <button class="menu-btn cat-btn" onclick="setCategoryFilter('bird', this)">Birds</button>
+      </div>
+
+      <!-- Habitat Location Menu -->
+      <div class="menu-row">
+        <span class="menu-label">Where Found:</span>
+        <button class="menu-btn loc-btn active" onclick="setLocationFilter('all', this)">All Locations</button>
+        <button class="menu-btn loc-btn" onclick="setLocationFilter('dudhwa', this)">Dudhwa & Terai</button>
+        <button class="menu-btn loc-btn" onclick="setLocationFilter('chambal', this)">Chambal Sanctuary</button>
+        <button class="menu-btn loc-btn" onclick="setLocationFilter('wetlands', this)">Etawah Wetlands</button>
+        <button class="menu-btn loc-btn" onclick="setLocationFilter('bundelkhand', this)">Bundelkhand / Prayagraj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Species Grid -->
+  <div class="species-grid">
+
+    <!-- Swamp Deer -->
+    <div class="species-card" data-category="mammal" data-location="dudhwa">
+      <img src="https://encrypted-tbn3.gstatic.com/licensed-image?q=tbn:ANd9GcTFHtYWqE3C9sAXcqLCQqRG8XePmzrAPe3IFKZQU_9AZpjpziF_Aak5JnIorP8s7KWpFHbkl4r4-Jm9ShE" alt="Swamp Deer / Barasingha">
+      <div class="card-content">
+        <span class="tag">State Animal</span>
+        <h2>Swamp Deer (Barasingha)</h2>
+        <div class="location">📍 Dudhwa National Park & Kishanpur Sanctuary</div>
+        <p>Adapted specifically to tall grassland marshes, the Northern Barasingha features splayed hooves designed to navigate swampy Terai terrain without sinking. Dudhwa holds one of the last major breeding populations in India.</p>
+      </div>
+    </div>
+
+    <!-- Gharial -->
+    <div class="species-card" data-category="reptile" data-location="chambal">
+      <img src="https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcR87XrqBV60g_e3tMSvgDqzv6M_Wf-u35PfG7ub2-U_8VHYvlVmomXmC1Y8U1Iw9NlwmADnokk5HdpBf9Q" alt="Gharial in River">
+      <div class="card-content">
+        <span class="tag">Critically Endangered</span>
+        <h2>Gharial</h2>
+        <div class="location">📍 National Chambal Sanctuary & Katerniaghat</div>
+        <p>Distinguished by their long, narrow snouts equipped with sharp interlocking teeth, adult males sport a bulbous structure called a "ghara". UP's river corridors provide sandbanks critical for their nesting.</p>
+      </div>
+    </div>
+
+    <!-- Sarus Crane -->
+    <div class="species-card" data-category="bird" data-location="wetlands">
+      <img src="https://encrypted-tbn2.gstatic.com/licensed-image?q=tbn:ANd9GcTO_RraWsbpJvQOV0ZSiuMGzriro_nrnz2D5BqlIkDYtAE-rlMpdpea_-PATSXdVPohARrAWCo-OoZPKNA" alt="Sarus Crane">
+      <div class="card-content">
+        <span class="tag">State Bird</span>
+        <h2>Sarus Crane</h2>
+        <div class="location">📍 Mainpuri, Etawah Wetlands & Sarsai Nawar</div>
+        <p>Standing up to 1.8 meters tall, the Sarus is the world's tallest flying bird. Famed for lifelong pairing and elaborate courtship dances, UP harbors the majority of India's Sarus crane population.</p>
+      </div>
+    </div>
+
+    <!-- Blackbuck -->
+    <div class="species-card" data-category="mammal" data-location="bundelkhand">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQKc550ZSx4nJkeALNN-nVqYJ__aDhbVrZuX4NAVfl7Ww&s=10" alt="Blackbuck Antelope">
+      <div class="card-content">
+        <span class="tag">Near Threatened</span>
+        <h2>Blackbuck</h2>
+        <div class="location">📍 Prayagraj & Bundelkhand Grasslands</div>
+        <p>Renowned for the long, spiral horns of mature males and their striking two-tone coats, Blackbucks thrive in open dry plains. They depend on high-speed running to evade predators in open landscapes.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    let activeCategory = 'all';
+    let activeLocation = 'all';
+
+    function setCategoryFilter(category, btnElement) {
+      activeCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      applyFilters();
+    }
+
+    function setLocationFilter(location, btnElement) {
+      activeLocation = location;
+      document.querySelectorAll('.loc-btn').forEach(btn => btn.classList.remove('active'));
+      btnElement.classList.add('active');
+      applyFilters();
+    }
+
+    function applyFilters() {
+      const cards = document.querySelectorAll('.species-card');
+      
+      cards.forEach(card => {
+        const matchesCategory = activeCategory === 'all' || card.dataset.category === activeCategory;
+        const matchesLocation = activeLocation === 'all' || card.dataset.location === activeLocation;
+
+        if (matchesCategory && matchesLocation) {
+          card.style.display = 'flex';
+        } else {
+          card.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
